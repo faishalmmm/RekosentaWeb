@@ -6,10 +6,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { Button } from './Button';
+import { useLanguage } from '@/context/LanguageContext';
+import { LanguageToggle } from './LanguageToggle';
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const { t } = useLanguage();
 
     // Handle scroll effect for additional styling if needed (e.g., shrinking)
     useEffect(() => {
@@ -21,11 +24,11 @@ export const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Home', href: '/' },
-        { name: 'Services', href: '/services' },
-        { name: 'Insights', href: '/insights' },
-        { name: 'About', href: '/about' },
-        { name: 'Contact', href: '/contact' },
+        { name: t.nav.home, href: '/' },
+        { name: t.nav.services, href: '/services' },
+        { name: t.nav.insights, href: '/insights' },
+        { name: t.nav.about, href: '/about' },
+        { name: t.nav.contact, href: '/contact' },
     ];
 
     return (
@@ -51,22 +54,24 @@ export const Navbar = () => {
                     <div className="hidden md:flex items-center space-x-1">
                         {navLinks.map((link) => (
                             <Link
-                                key={link.name}
+                                key={link.href}
                                 href={link.href}
                                 className="px-4 py-2 text-sm font-medium text-reDark/70 hover:text-reGreen hover:bg-reGreen/5 rounded-full transition-all"
                             >
                                 {link.name}
                             </Link>
                         ))}
-                        <div className="ml-2">
+                        <div className="ml-2 flex items-center gap-3">
+                            <LanguageToggle />
                             <Button variant="primary" size="sm" className="rounded-full px-6">
-                                Get Started
+                                {t.nav.getStarted}
                             </Button>
                         </div>
                     </div>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center">
+                    <div className="md:hidden flex items-center gap-4">
+                        <LanguageToggle />
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             className="p-2 text-reDark hover:text-reGreen focus:outline-none transition-colors"
@@ -81,7 +86,7 @@ export const Navbar = () => {
                     <div className="flex flex-col space-y-2 border-t border-reGrey/20 pt-4">
                         {navLinks.map((link) => (
                             <Link
-                                key={link.name}
+                                key={link.href}
                                 href={link.href}
                                 className="block px-4 py-3 rounded-xl text-base font-medium text-reDark/80 hover:text-reGreen hover:bg-reGreen/5 transition-colors"
                                 onClick={() => setIsOpen(false)}
@@ -91,7 +96,7 @@ export const Navbar = () => {
                         ))}
                         <div className="pt-2 px-2">
                             <Button variant="primary" className="w-full rounded-xl">
-                                Get Started
+                                {t.nav.getStarted}
                             </Button>
                         </div>
                     </div>
@@ -100,3 +105,4 @@ export const Navbar = () => {
         </nav>
     );
 };
+

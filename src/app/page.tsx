@@ -1,3 +1,4 @@
+'use client';
 
 import React from 'react';
 import Image from 'next/image';
@@ -5,6 +6,7 @@ import { Button } from '@/components/Button';
 import { InsightCard } from '@/components/InsightCard';
 import { FadeIn } from '@/components/FadeIn';
 import { Search, Users, BarChart3, Globe, Zap, HeartHandshake } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const partners = [
   { name: 'BRIN', src: '/images/partners/brin-real.png', className: 'w-40 h-20 md:w-48 md:h-24' },
@@ -22,6 +24,8 @@ const partners = [
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
     <div className="flex flex-col gap-20 pb-20">
       {/* Hero Section */}
@@ -42,21 +46,21 @@ export default function Home() {
           <div className="max-w-3xl">
             <FadeIn delay={0.1}>
               <h1 className="text-5xl md:text-6xl font-bold text-reDark tracking-tight mb-6 leading-tight">
-                Contextual Intelligence for <span className="text-reGreen">Indonesia</span>.
+                {t.hero.title}
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-xl text-reDark/70 mb-10 leading-relaxed max-w-2xl">
-                Humanizing data through Grounded Ethnography. We help you understand the "why" behind the "what" in Southeast Asia's largest economy.
+                {t.hero.subtitle}
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" variant="primary">
-                  Start a Project
+                  {t.hero.startProject}
                 </Button>
                 <Button size="lg" variant="outline">
-                  Our Services
+                  {t.hero.ourServices}
                 </Button>
               </div>
             </FadeIn>
@@ -71,9 +75,9 @@ export default function Home() {
       {/* Value Proposition Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-reDark mb-4">The "Agile Academic" Approach</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-reDark mb-4">{t.valueProp.title}</h2>
           <p className="text-lg text-reDark/70 max-w-2xl mx-auto">
-            We bridge the gap between the speed of business and the rigor of academia.
+            {t.valueProp.subtitle}
           </p>
         </FadeIn>
 
@@ -83,12 +87,12 @@ export default function Home() {
               <div className="w-16 h-16 bg-reGreen/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Zap className="w-8 h-8 text-reGreen" />
               </div>
-              <h3 className="text-xl font-bold text-reDark mb-3">Speed of Business</h3>
+              <h3 className="text-xl font-bold text-reDark mb-3">{t.valueProp.speedTitle}</h3>
               <p className="text-reDark/70 mb-6 flex-grow">
-                Rapid sprints and actionable insights delivered when you need them, not months later.
+                {t.valueProp.speedDesc}
               </p>
               <Button variant="outline" href="/rapid-sprints" className="w-full mt-auto">
-                Learn More
+                {t.valueProp.learnMore}
               </Button>
             </div>
           </FadeIn>
@@ -102,12 +106,12 @@ export default function Home() {
               <div className="w-16 h-16 bg-reBlue/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Search className="w-8 h-8 text-reBlue" />
               </div>
-              <h3 className="text-xl font-bold text-reDark mb-3">Rigor of Academia</h3>
+              <h3 className="text-xl font-bold text-reDark mb-3">{t.valueProp.rigorTitle}</h3>
               <p className="text-reDark/70 mb-6 flex-grow">
-                Methodologically sound research grounded in social science and ethical compliance.
+                {t.valueProp.rigorDesc}
               </p>
               <Button variant="outline" href="/grounded-ethnography" className="w-full mt-auto">
-                Learn More
+                {t.valueProp.learnMore}
               </Button>
             </div>
           </FadeIn>
@@ -119,19 +123,19 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-reDark mb-4">Our Expertise</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-reDark mb-4">{t.expertise.title}</h2>
               <p className="text-lg text-reDark/70 max-w-xl">
-                Tailored research solutions for the Private Sector, Development Agencies, and Academia.
+                {t.expertise.subtitle}
               </p>
             </div>
-            <Button variant="outline">View All Services</Button>
+            <Button variant="outline">{t.expertise.viewAll}</Button>
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <FadeIn delay={0.2} className="h-full">
               <InsightCard
-                title="Strategic Consultancy"
-                description="Deep-dive ethnographic studies to understand market fit, consumer behavior, and cultural nuances."
+                title={t.expertise.consultancyTitle}
+                description={t.expertise.consultancyDesc}
                 icon={Globe}
                 href="/services#consultancy"
                 imageSrc="/images/service-ethnography.png"
@@ -139,8 +143,8 @@ export default function Home() {
             </FadeIn>
             <FadeIn delay={0.3} className="h-full">
               <InsightCard
-                title="Social Impact Evaluation"
-                description="Rigorous baseline and endline studies for NGOs and CSR initiatives to measure real-world impact."
+                title={t.expertise.impactTitle}
+                description={t.expertise.impactDesc}
                 icon={HeartHandshake}
                 href="/social-impact-evaluation"
                 imageSrc="/images/service-impact.png"
@@ -148,8 +152,8 @@ export default function Home() {
             </FadeIn>
             <FadeIn delay={0.4} className="h-full">
               <InsightCard
-                title="Research Operations"
-                description="Fieldwork support, recruitment, and transcription services for international researchers and agencies."
+                title={t.expertise.opsTitle}
+                description={t.expertise.opsDesc}
                 icon={Users}
                 href="/research-operations"
                 imageSrc="/images/service-operations.png"
@@ -163,7 +167,7 @@ export default function Home() {
       <section className="py-12 bg-reGrey/10 border-y border-reGrey overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
           <FadeIn>
-            <p className="text-reDark/60 font-medium uppercase tracking-widest text-sm">Trusted by Partners & Institutions</p>
+            <p className="text-reDark/60 font-medium uppercase tracking-widest text-sm">{t.socialProof.trustedBy}</p>
           </FadeIn>
         </div>
 
@@ -190,12 +194,12 @@ export default function Home() {
         <FadeIn direction="up" delay={0.2}>
           <div className="bg-reDark rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
             <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to understand the context?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{t.cta.title}</h2>
               <p className="text-reWhite/80 text-lg mb-10 max-w-2xl mx-auto">
-                Let's discuss how grounded ethnography can unlock new opportunities for your organization.
+                {t.cta.desc}
               </p>
               <Button variant="primary" size="lg" className="bg-reGreen hover:bg-reGreen/90 text-white border-none">
-                Get in Touch
+                {t.cta.button}
               </Button>
             </div>
 
@@ -210,4 +214,5 @@ export default function Home() {
     </div>
   );
 }
+
 

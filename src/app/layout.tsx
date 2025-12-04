@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Ubuntu } from "next/font/google";
+// import { Ubuntu } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Providers } from "@/components/Providers";
 
-const ubuntu = Ubuntu({
-  variable: "--font-ubuntu",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-});
+// const ubuntu = Ubuntu({
+//   variable: "--font-ubuntu",
+//   subsets: ["latin"],
+//   weight: ["300", "400", "500", "700"],
+// });
 
 export const metadata: Metadata = {
   title: "Rekosentra Research & Consultancy",
@@ -23,13 +24,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${ubuntu.variable} antialiased flex flex-col min-h-screen`}
+        className={`antialiased flex flex-col min-h-screen font-sans`}
       >
-        <Navbar />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
+        <Providers>
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
