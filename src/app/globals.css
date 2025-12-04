@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  /* Rekosentra Color Palette */
+  --re-green: #6FA560;
+  --re-blue: #6994CD;
+  --re-gold: #C9B581;
+  --re-dark: #2D332A;
+  --re-grey: #E5E7EB;
+  --re-white: #FFFFFF;
+
+  --background: var(--re-white);
+  --foreground: var(--re-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-reGreen: var(--re-green);
+  --color-reBlue: var(--re-blue);
+  --color-reGold: var(--re-gold);
+  --color-reDark: var(--re-dark);
+  --color-reGrey: var(--re-grey);
+  --color-reWhite: var(--re-white);
+
+  --font-ubuntu: var(--font-ubuntu);
+  --font-sans: var(--font-ubuntu);
+
+  --animate-marquee-right: marquee-right 40s linear infinite;
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ubuntu), sans-serif;
+}
